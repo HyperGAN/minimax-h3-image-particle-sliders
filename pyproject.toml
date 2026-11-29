@@ -15,10 +15,14 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+merge = ["particle-slider-merging @ git+https://github.com/HyperGAN/particle-sliders.git@84c285b38c56d153fb76cd643bb47346579ae29b#subdirectory=packages/particle-slider-merging"]
 dev = ["pytest>=8,<10", "build>=1"]
 
 [project.scripts]
 h3-image-slider = "minimax_h3_image_sliders.cli:main"
+
+[project.entry-points."particle_sliders.merge_backends"]
+h3-image = "minimax_h3_image_sliders.merge:merge"
 
 [project.entry-points."particle_sliders.image_backends"]
 minimax-h3-image = "minimax_h3_image_sliders.lifecycle:BACKEND"

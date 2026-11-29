@@ -135,3 +135,21 @@ passed independent integrity. The separate RAW8 fixed-schedule result
 above uses its original early-heavy profile.
 [Calibrated RAW64 CFP and CLABS replay](docs/BIOLUMINESCENCE-RAW64-REPLAY.md) ·
 [Per-case evidence](evidence/bioluminescence-fp4-raw64-adaptive-strength.json)
+
+## Merge MiniMax H3 Image adapters
+
+Install this package with its `merge` extra and run the core task on two or more native RAW exports.
+
+```sh
+particle-slider-merge --model h3-image --slider first.pt 0.6 --slider second.pt -0.35 --out combined.safetensors
+```
+
+The resulting single file stores each original particle bank, router and projection separately. Signed strengths scale independent contributions, and file size grows with the input weights. Open the result with `minimax_h3_image_sliders.merge.attached_merge(runtime, path)` on the original FP4 runtime. Pass the returned `merged.scaled` to the native `denoise_with_gains` helper for rack alpha and per-step gain control. The source model revision, FP4 backend and all 208 original projection names are checked on replay.
+
+Studio's sample command for a host with the original streamed FP4 installation is
+`python -m minimax_h3_image_sliders.native_sample`. Its `native_plan` option
+points to that operator's qualified archive and source plan. Add `--check` for
+readiness. The worker takes a GPU admission lease before sampling. It can reuse
+verified cached prompt embeddings or encode a new prompt with the original
+local Qwen3-VL text encoder. Each request closes the denoiser before loading
+the VAE. The sampler supports the original positive-prompt PDD image path.
