@@ -141,11 +141,11 @@ def denoise_with_gains(denoise, transformer, conditioning, noise, *, scale_adapt
         if time.numel() != 1:
             raise RuntimeError("H3 Image requires its native single-image PDD timestep")
         timestep = float(time.item())
+        if timestep != 1.0 - PDD_SIGMAS[index]:
+            raise RuntimeError("H3 Image native timestep differs from its fixed PDD6 grid")
         if gate_plan is None:
             value = strengths[index]
         else:
-            if timestep != 1.0 - sigmas[index]:
-                raise RuntimeError("H3 Image native timestep differs from its fixed PDD6 grid")
             readout = packed_image_readout(request.get("hidden_states"))
             score = gate_plan._score(readout, strength)
             decision = gate.step(score)

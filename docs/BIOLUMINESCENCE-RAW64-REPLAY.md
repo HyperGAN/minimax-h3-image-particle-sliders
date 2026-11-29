@@ -34,7 +34,7 @@ use the saved 96-channel direction and the exact RAW checkpoint. Select
 feedback configuration. The replay runs inside the original FP4 PDD6
 owner. Use the original
 conditioning, noise preparation, adapter and guard from that owner. Set
-`verified_scheduling_source` to the reviewed `scheduled_native.py`, and
+`verified_scheduling_source` to [the helper used to record these traces](https://github.com/HyperGAN/minimax-h3-image-particle-sliders/blob/f094dbe5eb2ed56d71a8283cd63eda45193edaea/src/minimax_h3_image_sliders/scheduled_native.py), and
 `core_269_wheel` to the verified wheel from
 [core PR #269](https://github.com/HyperGAN/particle-sliders/pull/269).
 
