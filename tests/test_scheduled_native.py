@@ -3,7 +3,7 @@ from contextlib import contextmanager
 import pytest
 import torch
 
-from minimax_h3_image_sliders.scheduled_native import denoise_with_gains
+from minimax_h3_image_sliders.scheduled_native import PDD_SIGMAS, denoise_with_gains
 
 
 def test_each_native_pdd_head_uses_its_gain_and_restores_adapter_state():
@@ -25,7 +25,7 @@ def test_each_native_pdd_head_uses_its_gain_and_restores_adapter_state():
         result = conditioning + noise
         for index in range(6):
             check(index)
-            result = transformer(result, timestep=torch.tensor(index / 8), pdd_step_index=index)
+            result = transformer(result, timestep=torch.tensor(1.0 - PDD_SIGMAS[index]), pdd_step_index=index)
         return result
 
     model = Transformer()
@@ -37,7 +37,7 @@ def test_each_native_pdd_head_uses_its_gain_and_restores_adapter_state():
         denoise, model, conditioning, noise, step_gains=[1] * 6, **inputs,
     )
     assert torch.equal(constant, expected)
-    assert trace["native_timesteps"] == [index / 8 for index in range(6)]
+    assert trace["native_timesteps"] == [1.0 - PDD_SIGMAS[index] for index in range(6)]
     assert trace["pdd_step_indices"] == list(range(6))
     gain_vector = [1.5, 1.5, 1.5, 0.5, 0.5, 0.5]
     varied, trace = denoise_with_gains(

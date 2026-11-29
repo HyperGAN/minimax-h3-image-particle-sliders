@@ -154,6 +154,16 @@ def test_native_fault_removes_hooks_and_restores_prior_strength(core_wheel, nati
     assert not transformer._forward_pre_hooks and not transformer._forward_hooks
 
 
+@pytest.mark.parametrize("gains", [[0] * 6, [1] * 6, [1.5, 1.5, 1.5, 0.5, 0.5, 0.5]])
+def test_fixed_control_rejects_wrong_timestep_and_restores_owner(native, gains):
+    transformer, _ = native
+    transformer.fault = "clock"
+    with pytest.raises(RuntimeError, match="fixed PDD6 grid"):
+        run(native, step_gains=gains)
+    assert transformer.strength == 0.125
+    assert not transformer._forward_pre_hooks and not transformer._forward_hooks
+
+
 def test_requires_explicit_compatible_calibration_and_exact_core(core_wheel, native, tmp_path):
     gate_plan = plan(core_wheel, "cfp", 0.2, direction=DIRECTION)
     with pytest.raises(ValueError, match="Choose fixed"):
