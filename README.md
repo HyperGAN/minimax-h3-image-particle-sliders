@@ -19,7 +19,7 @@ The [model license](docs/LICENSE-REVIEW.md) restricts territories and commercial
 
 ## Install
 
-Use an isolated Python >=3.11 environment and install your preferred CPU PyTorch >=2.6,<3 build first. Then:
+Use an isolated Python >=3.11 environment and install your preferred CPU PyTorch >=2.13,<3 build first. Then:
 
 ```sh
 python -m pip install '.[dev]'
@@ -30,7 +30,7 @@ CUDA_VISIBLE_DEVICES='' HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 \
 python -m pytest -q
 ```
 
-The project pins `particle-sliders-core` **0.15.2** at full commit `ec1161f5d74481be3540cb0dfa63d0e8f8b54e90`; that source requires official `particlegan==0.11.1`. No second GAN implementation is vendored. ComfyUI is inspected at an exact source pin but is neither installed nor imported by this package. This is an explicitly new source cohort; old checkpoints and P-H3 results are not rebound to it.
+The project pins `particle-sliders-core` **0.16.0** at full commit `317e0c1c1a234db5d440ab3fad97f50b62e0a04b`; that source requires official `particlegan==0.16.0`. The upstream base formulation is Unified v17. This planner performs no ParticleGAN training. ComfyUI is inspected at an exact source pin but is neither installed nor imported by this package. This is an explicitly new source cohort; old checkpoints and P-H3 results are not rebound to it.
 
 The planner also works without Torch or native dependencies:
 
