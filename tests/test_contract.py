@@ -51,7 +51,11 @@ def test_lock_is_independent_and_immutable_to_caller():
     lock=source_lock(); lock["sampling"]["sigmas"][0]=0
     assert source_lock()["sampling"]["sigmas"][0] == 1
     assert len(source_lock()["shared_core"]["revision"]) == 40
-    assert source_lock()["shared_core"]["particlegan"] == "0.11.1"
+    from importlib.metadata import version
+
+    lock = source_lock()["shared_core"]
+    assert lock["particlegan"] == version("particlegan") == "0.16.0"
+    assert lock["version"] == version("particle-sliders-core") == "0.16.0"
     assert not any(source_lock()["runtime_policy"].values())
 
 
