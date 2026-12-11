@@ -55,7 +55,7 @@ def test_lock_is_independent_and_immutable_to_caller():
 
     lock = source_lock()["shared_core"]
     assert lock["particlegan"] == version("particlegan") == "0.17.0"
-    assert lock["version"] == version("particle-sliders-core") == "0.16.0"
+    assert lock["version"] == version("particle-sliders-core") == "0.17.0"
     assert not any(source_lock()["runtime_policy"].values())
 
 
