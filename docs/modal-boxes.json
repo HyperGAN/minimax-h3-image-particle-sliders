@@ -1,0 +1,117 @@
+{
+  "schema": "particle-slider-modal-boxes-v1",
+  "profiles": {
+    "h3-image": {
+      "box": {
+        "gpu": "A10",
+        "cpu": 2,
+        "memory": 14336
+      },
+      "workload": {
+        "checkpoint_sha256": "01487c5a9984c07e60b574971a7b0b0a81f20affd22b54840c98f1dc0755fad0",
+        "manifest_sha256": "091938e1ec52caa749548815210d483381c4362a51d7470f475cf52e24022c95",
+        "runtime_sha256": "70a0e0de272c83cd57dda5d5da9b3a5b909161846326b5a0629e5b923913580b",
+        "formulation": "anima-2b-v2",
+        "precision": "bnb-fp4-bf16",
+        "updates": 96,
+        "batch_size": 2,
+        "sampling_steps": 6,
+        "sampling": {
+          "adapter": "particle",
+          "pairs": 6,
+          "strength": 3,
+          "unloaded_controls": 6,
+          "attached_samples": 6,
+          "width": 512,
+          "height": 512,
+          "guidance_scale": 1.0,
+          "sampler": "PDD6",
+          "stream_vae": true
+        },
+        "training_prompts": 4,
+        "allocator_limit_mib": 22272,
+        "seed": 42,
+        "size": 512,
+        "size_unit": "pixels_square",
+        "model_revision": "5f90473023975e6271b0ed1dd84c4e88e4bbc6d3",
+        "records_per_pair": 12,
+        "lr": 0.0015,
+        "trajectory_steps": 6,
+        "trainer": "studio-h3-native-pair",
+        "identity_sha256": "4c9d10f7a97c4f5f2ea6c5ee8b1eefc43d0df16553b127a5fa59e7874590f92d",
+        "preload_prompts": true,
+        "release_vae": true,
+        "targets": 208,
+        "panel_sha256": "aecf8df71618bf904a30f6df774c29c9977bf9f5cde4c8a52f858a2d16fdc9b0"
+      },
+      "measurement": {
+        "schema": "particle-slider-paired-measurement-v1",
+        "profile_sha256": "0abcc882a68bd725e6fa61feab1a38c4c02091d7be8d38df619baffbdd234289",
+        "adapter_sha256": "b58c8b756db8712ef928b0ae081f2335bf03c0dc0990da48ceca1b8f22d5433e",
+        "first_update_seconds": 222.555,
+        "app_setup_seconds": 1.5745,
+        "launcher_to_first_seconds": 224.1295,
+        "worker_seconds": 908.1785,
+        "app_usd": 0.30281729,
+        "worker_hour_usd": 1.1966,
+        "backprop_seconds": 611.4011,
+        "backprop_timer": "phase",
+        "date_utc": "2026-12-14",
+        "phases": {
+          "setup": {
+            "seconds": 146.0532,
+            "device_peak_mib": 20561,
+            "reserved_peak_mib": 20266,
+            "allocated_peak_mib": 20082
+          },
+          "training": {
+            "seconds": 668.038,
+            "device_peak_mib": 19783,
+            "reserved_peak_mib": 20266,
+            "allocated_peak_mib": 20082
+          },
+          "control": {
+            "seconds": 56.4909,
+            "device_peak_mib": 19351,
+            "reserved_peak_mib": 19050,
+            "allocated_peak_mib": 18758
+          },
+          "attached": {
+            "seconds": 30.3659,
+            "device_peak_mib": 19351,
+            "reserved_peak_mib": 19050,
+            "allocated_peak_mib": 18758
+          }
+        }
+      },
+      "evidence": {
+        "trial": "h3-a10-13",
+        "scope": "measured_workload",
+        "peak_basis": "sampled_device_mib",
+        "screen": "image_pass",
+        "changed": 6,
+        "pairs": 6,
+        "neutral_checks": 6,
+        "attached_samples": 6,
+        "positive": 6,
+        "mean_drop_pct": 29.85336,
+        "image_cosine": 0.939755,
+        "subject_on": 0.33169,
+        "subject_off": 0.342465,
+        "teacher_s": 56.6369,
+        "fit_phase_s": 611.4011,
+        "replay_s": 86.8568,
+        "active_s": 29.1541,
+        "worker_first_s": 220.6103,
+        "dispatch_s": 1.9447,
+        "backprop_worker_usd": 0.20322293,
+        "replay_worker_usd": 0.02887024,
+        "fit_replay_worker_usd": 0.23209317,
+        "receipt_sha256": "b2c60985b0a84e8ce225be71549f9709895f86491558a4e847cbc6ab953dc613",
+        "stage_trial": "stage-h3-01",
+        "stage_usd": 0.06617843,
+        "stage_seconds": 899.1692
+      }
+    }
+  }
+}
