@@ -1,5 +1,7 @@
 # MiniMax-H3-Image Particle Sliders
 
+[Measured Modal fit and playback](MEMORY.md#measured-modal-training-and-saved-slider-playback) used an A10, two CPU cores and 14 GiB host RAM at 512 px.
+
 **Memory (calculated):** public planner: **0 GPU /1 GiB RAM**. Separate official native FP4 profile: training **32 GiB VRAM /32 GiB RAM** at2048² batch2/text≤256 (**40 GiB VRAM** at text4096); sampling **24 GiB VRAM /24 GiB RAM**; conditioning separately **32 GiB VRAM /64 GiB RAM**. See [MEMORY.md](MEMORY.md) for the complete budgets and assumptions.
 
 
