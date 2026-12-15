@@ -19,6 +19,8 @@ model and adapter weights supplied by the caller.
 
 The [model license](docs/LICENSE-REVIEW.md) restricts territories and commercial/hosted use. Model authorization has not been established by this repository. Source publication does not authorize model use.
 
+[Measured Sliders GPU jobs](MEMORY.md#measured-sliders-provider-jobs) · [Provider JSON](docs/modal-provider.json)
+
 ## Install
 
 Use an isolated Python >=3.11 environment and install your preferred CPU PyTorch >=2.13,<3 build first. Then:
