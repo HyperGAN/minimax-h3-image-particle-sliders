@@ -59,6 +59,17 @@ def test_lock_is_independent_and_immutable_to_caller():
     assert not any(source_lock()["runtime_policy"].values())
 
 
+def test_planner_declares_the_installed_core_revision():
+    from importlib.metadata import requires
+    from packaging.requirements import Requirement
+
+    lock = source_lock()["shared_core"]
+    assert lock["revision"] == "8648327d94919549e57a06978dad1c800f3995f9"
+    dependencies = map(Requirement, requires("minimax-h3-image-particle-sliders"))
+    (core,) = [d for d in dependencies if d.name == "particle-sliders-core"]
+    assert core.url == f"git+{lock['repository']}.git@{lock['revision']}#subdirectory={lock['subdirectory']}"
+
+
 def test_plan_has_no_native_or_torch_import():
     code = "from minimax_h3_image_sliders.contract import RequestPlan; RequestPlan('cup').as_dict(); import sys; assert not any(x in sys.modules for x in ['torch','comfy','diffusers','transformers','huggingface_hub'])"
     subprocess.run([sys.executable,"-c",code],check=True)

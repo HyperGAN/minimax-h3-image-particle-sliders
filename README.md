@@ -34,7 +34,7 @@ CUDA_VISIBLE_DEVICES='' HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 \
 python -m pytest -q
 ```
 
-The project pins `particle-sliders-core` **0.20.1** at full commit `34a7273c172cf4d6c3863c7e17137f876519c755`; that source requires official `particlegan==0.20.1`. The upstream base formulation is Unified v22. This planner performs no ParticleGAN training. ComfyUI is inspected at an exact source pin but is neither installed nor imported by this package. This is an explicitly new source cohort; old checkpoints and P-H3 results are not rebound to it.
+The project pins `particle-sliders-core` **0.20.1** at full commit `8648327d94919549e57a06978dad1c800f3995f9`. That source requires official `particlegan==0.20.1`. The upstream base formulation is Unified v22. This planner performs no ParticleGAN training. ComfyUI is inspected at an exact source pin but is neither installed nor imported by this package. This is an explicitly new source cohort; old checkpoints and P-H3 results are not rebound to it.
 
 The planner also works without Torch or native dependencies:
 
