@@ -1,0 +1,124 @@
+{
+  "model": "h3-image",
+  "panel": {
+    "training": [
+      {
+        "neutral": "a vivid full color photograph of a bowl of fruit on a wooden tabletop, saturated colors",
+        "positive": "a black and white monochrome photograph of a bowl of fruit on a wooden tabletop, grayscale film, no color",
+        "baseline": "a vivid full color photograph of a bowl of fruit on a wooden tabletop, saturated colors"
+      },
+      {
+        "neutral": "a vivid full color photograph of a small butterfly with open wings in a summer meadow, saturated colors",
+        "positive": "a black and white monochrome photograph of a small butterfly with open wings in a summer meadow, grayscale film, no color",
+        "baseline": "a vivid full color photograph of a small butterfly with open wings in a summer meadow, saturated colors"
+      },
+      {
+        "neutral": "a vivid full color photograph of a sailboat near a lighthouse on the coast at sunset, saturated colors",
+        "positive": "a black and white monochrome photograph of a sailboat near a lighthouse on the coast at sunset, grayscale film, no color",
+        "baseline": "a vivid full color photograph of a sailboat near a lighthouse on the coast at sunset, saturated colors"
+      },
+      {
+        "neutral": "a vivid full color photograph of a tray of macarons inside a bright confectionery shop, saturated colors",
+        "positive": "a black and white monochrome photograph of a tray of macarons inside a bright confectionery shop, grayscale film, no color",
+        "baseline": "a vivid full color photograph of a tray of macarons inside a bright confectionery shop, saturated colors"
+      }
+    ],
+    "held": [
+      [
+        "a blue wooden fishing boat moored in the harbor beside a stone building",
+        9411
+      ],
+      [
+        "a small golden retriever puppy playing on a striped red rug in a living room",
+        9412
+      ],
+      [
+        "a close-up photograph of pink tulips in bloom at a flower market",
+        9413
+      ],
+      [
+        "a mountain village beneath a sunset sky seen across a green valley",
+        9414
+      ],
+      [
+        "a glass bowl of ripe strawberries on a yellow gingham tablecloth",
+        9415
+      ],
+      [
+        "a green and blue peacock perched on an old garden wall",
+        9416
+      ]
+    ]
+  },
+  "checks": {
+    "clip_sha256": "99d28a652e6ec46629ab7047a0ac82c69b1fe11e0ce672c43af65d3a9a3fc05d",
+    "pairs": [
+      {
+        "prompt": "a blue wooden fishing boat moored in the harbor beside a stone building",
+        "seed": 9411,
+        "zero_sha256": "f2b46bb630a35067e5f51f61258992a5af1cee922809d2214b573e2a8ee07a18",
+        "active_sha256": "541dd1b74e68ad1cc187e98df793a0f9a0613c163dfd4ce28cb53a9e580d63e1",
+        "unloaded_sha256": "f2b46bb630a35067e5f51f61258992a5af1cee922809d2214b573e2a8ee07a18",
+        "drop_pct": 23.205678939819336,
+        "image_cosine": 0.9493171572685242,
+        "control_subject": 0.37431395053863525,
+        "active_subject": 0.3604436218738556
+      },
+      {
+        "prompt": "a small golden retriever puppy playing on a striped red rug in a living room",
+        "seed": 9412,
+        "zero_sha256": "22ae4cfb2e4363a6f5bbe7ad1e8695fbbf3ec450e37f9db61ddbeae6835a94d0",
+        "active_sha256": "6d106f2fd6003cc0f350e1f802ad8c07df5769c1bdf6cfc5f7a68f228c3aa176",
+        "unloaded_sha256": "22ae4cfb2e4363a6f5bbe7ad1e8695fbbf3ec450e37f9db61ddbeae6835a94d0",
+        "drop_pct": 29.889280319213867,
+        "image_cosine": 0.8955549001693726,
+        "control_subject": 0.32735127210617065,
+        "active_subject": 0.30932682752609253
+      },
+      {
+        "prompt": "a close-up photograph of pink tulips in bloom at a flower market",
+        "seed": 9413,
+        "zero_sha256": "c3df197c7cda5d74a17df205037c04a342913b6a6c73669dedf4132fc9971f3e",
+        "active_sha256": "a473c565b7a49c23d2ec272703947cb7d272eba2be4ac6144165b19ac70bf00a",
+        "unloaded_sha256": "c3df197c7cda5d74a17df205037c04a342913b6a6c73669dedf4132fc9971f3e",
+        "drop_pct": 29.247682571411133,
+        "image_cosine": 0.9448322653770447,
+        "control_subject": 0.363775372505188,
+        "active_subject": 0.3605217933654785
+      },
+      {
+        "prompt": "a mountain village beneath a sunset sky seen across a green valley",
+        "seed": 9414,
+        "zero_sha256": "ffb7c5b00a3fa03e0f29b75c2757cda79d9da7e1f895a96112f1fbf53afff819",
+        "active_sha256": "3049868453605b0e1475e08da3d432b4086ea72cc27750a8d76b184cdf26786a",
+        "unloaded_sha256": "ffb7c5b00a3fa03e0f29b75c2757cda79d9da7e1f895a96112f1fbf53afff819",
+        "drop_pct": 33.3884162902832,
+        "image_cosine": 0.9306033849716187,
+        "control_subject": 0.30204686522483826,
+        "active_subject": 0.2886791229248047
+      },
+      {
+        "prompt": "a glass bowl of ripe strawberries on a yellow gingham tablecloth",
+        "seed": 9415,
+        "zero_sha256": "96688e58d12cd1f5cf0097f1fefc8f0236f9b1120e9a82fd6f40b04529f6d7d1",
+        "active_sha256": "80f6d224b19213614a19e3b5797333775c0472216ca3cb37897d33e7a015222f",
+        "unloaded_sha256": "96688e58d12cd1f5cf0097f1fefc8f0236f9b1120e9a82fd6f40b04529f6d7d1",
+        "drop_pct": 27.145099639892578,
+        "image_cosine": 0.9533413052558899,
+        "control_subject": 0.3263435661792755,
+        "active_subject": 0.31976592540740967
+      },
+      {
+        "prompt": "a green and blue peacock perched on an old garden wall",
+        "seed": 9416,
+        "zero_sha256": "7d3c9d58f9ffa8b0a1f06013c15ca3499a96d15150398d2c7eb4b9dd41c3e05f",
+        "active_sha256": "8e58b10f3856a4ad3a3c5de09e7641f5015b0857f5f1874a2f3dedf169bc7224",
+        "unloaded_sha256": "7d3c9d58f9ffa8b0a1f06013c15ca3499a96d15150398d2c7eb4b9dd41c3e05f",
+        "drop_pct": 36.24399185180664,
+        "image_cosine": 0.9648782014846802,
+        "control_subject": 0.36096054315567017,
+        "active_subject": 0.3514026403427124
+      }
+    ]
+  }
+}

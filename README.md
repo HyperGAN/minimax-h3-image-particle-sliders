@@ -1,5 +1,7 @@
 # MiniMax-H3-Image Particle Sliders
 
+[Measured Modal fit and playback](MEMORY.md#measured-modal-training-and-saved-slider-playback) used an A10, two CPU cores and 14 GiB host RAM at 512 px.
+
 **Memory (calculated):** public planner: **0 GPU /1 GiB RAM**. Separate official native FP4 profile: training **32 GiB VRAM /32 GiB RAM** at2048² batch2/text≤256 (**40 GiB VRAM** at text4096); sampling **24 GiB VRAM /24 GiB RAM**; conditioning separately **32 GiB VRAM /64 GiB RAM**. See [MEMORY.md](MEMORY.md) for the complete budgets and assumptions.
 
 
@@ -17,6 +19,8 @@ model and adapter weights supplied by the caller.
 
 The [model license](docs/LICENSE-REVIEW.md) restricts territories and commercial/hosted use. Model authorization has not been established by this repository. Source publication does not authorize model use.
 
+[Measured Sliders GPU jobs](MEMORY.md#measured-sliders-provider-jobs) · [Provider JSON](docs/modal-provider.json)
+
 ## Install
 
 Use an isolated Python >=3.11 environment and install your preferred CPU PyTorch >=2.13,<3 build first. Then:
@@ -30,7 +34,7 @@ CUDA_VISIBLE_DEVICES='' HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 \
 python -m pytest -q
 ```
 
-The project pins `particle-sliders-core` **0.17.0** at full commit `d19d573645001a4bdffebe933d79911319965d21`; that source requires official `particlegan==0.17.0`. The upstream base formulation is Unified v17. This planner performs no ParticleGAN training. ComfyUI is inspected at an exact source pin but is neither installed nor imported by this package. This is an explicitly new source cohort; old checkpoints and P-H3 results are not rebound to it.
+The project pins `particle-sliders-core` **0.20.0** at full commit `2ce2b835e326b48d1316dfcc4a9b628a7d84e82c`; that source requires official `particlegan==0.20.0`. The upstream base formulation is Unified v22. This planner performs no ParticleGAN training. ComfyUI is inspected at an exact source pin but is neither installed nor imported by this package. This is an explicitly new source cohort; old checkpoints and P-H3 results are not rebound to it.
 
 The planner also works without Torch or native dependencies:
 

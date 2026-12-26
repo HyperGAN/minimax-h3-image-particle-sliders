@@ -118,3 +118,76 @@ rows are in [docs/memory/inputs.json](docs/memory/inputs.json).
 | Separate native VAE decode | 15.676 → 16 | 20.454 → 24 |
 
 The detailed host terms and per-device arithmetic are included in the machine-readable inputs.
+
+## Measured Modal training and saved slider playback
+
+On 14 December 2026 the [Sliders panel](docs/modal-boxes.json) completed
+on **one A10 with two physical CPU cores and 14 GiB of host RAM**. A second
+A10 run at the same memory limit with three cores also passed. At 12 GiB
+with two cores and 13 GiB with one, the native memory reserve stopped the
+worker. Keep that check enabled. The L40S completed at 12 GiB with a
+larger device allocation.
+
+| GPU | Cores | Host GiB | Submit to update 1 | Fit USD | Replay USD | App USD |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| A10 | 2 | 14 | 222.56 s | 0.20322 | 0.02887 | 0.30282 |
+| A10 | 1 | 14 | 268.75 s | 0.19346 | 0.02863 | 0.30355 |
+| A10 | 3 | 14 | 220.61 s | 0.21372 | 0.03106 | 0.32036 |
+| A10 | 2 | 16 | 223.02 s | 0.20298 | 0.03075 | 0.30386 |
+| L40S | 3 | 12 | 157.53 s | 0.22140 | 0.01522 | 0.32936 |
+
+A [one-core trial](docs/modal-comparisons.json) at 14 GiB finished
+all six pairs. It reached training about 46 seconds later than the
+two-core measurement for essentially the same app charge. The L40S
+used a resident VAE during playback. The A10 streamed the VAE. The
+training workload, test scenes, seeds and strengths were the same.
+
+The two-core 14 GiB app took 1.57 seconds to prepare, then 1.94 seconds
+to dispatch and 220.61 seconds of worker time to the first optimizer
+update. The worker ran for 908.18 seconds. The fit interval covered
+611.40 seconds and playback 86.86 seconds. Interval costs use the worker
+rate and are already included in the app charge. The separate checkpoint
+staging job took 899.17 seconds and cost $0.06618. A prepared cache can
+serve multiple fits.
+
+The private Studio worker used FP4 weights, BF16 compute, 512 × 512 pixels,
+four teaching pairs, batch two, 96 Cycle28 updates at 0.0015 and six PDD6
+steps. It preloaded conditioning and streamed the VAE for playback. Peak
+device use sampled during setup, fit and replay was 20,561, 19,783 and
+19,351 MiB respectively. Host requests and limits on Modal do not bound
+mapped file pages on another platform. These measurements apply only to
+the identified checkpoint, worker and short panel.
+
+For each of [six held-out scenes](docs/modal-panel.json) the reloaded
+particle slider at strength zero matched an unloaded render exactly.
+Strength 3 reduced mean per-pixel RGB range in all six, averaging a
+29.85% reduction. Mean CLIP ViT-B/32 image similarity was 0.940.
+The other four runs also reduced color on all six scenes. These scenes
+test one edit with fixed seeds. They leave quality on new prompts and
+other edits open.
+
+## Measured Sliders provider jobs
+
+The [provider catalog](docs/modal-provider.json) covers the following fixed
+GPU jobs measured on December 14, 2026. Each job trained a particle, saved
+it, reloaded it and sampled against matched controls. Check the exact
+`workload` and checkpoint before using these observations for planning.
+Fresh training defaults can differ from the measured formulation.
+
+| App model | Trial | GPU / cores / host MiB | Train MiB | Sample MiB | Attached MiB | Job max MiB | First s | App USD | Screen |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| `h3-image` | `h3-a10-13` | A10 / 2 / 14336 | 19,783 | 19,351 | 19,351 | 20,561 | 222.56 | 0.30282 | `image_pass` |
+
+* `h3-image` used `anima-2b-v2`, `bnb-fp4-bf16`, 96 updates and 6 matched pairs.
+
+The worker sampled device use between events. The fit interval includes
+export. A separate export reading is unavailable.
+
+**Train** covers teacher preparation and fit. **Sample** covers both arms and
+**Attached** isolates active generation where available. The job maximum
+includes setup, export and reload. Readings can miss spikes. **First** runs
+from submission through update one. App USD includes training and all replay
+before credits. These observations leave general memory budgets unchanged.
+
+See the [field guide](https://github.com/HyperGAN/particle-slider-runner/blob/develop/docs/provider-metrics.md)
+for startup clocks, wall time, itemized charges, evidence and measurement limits.
