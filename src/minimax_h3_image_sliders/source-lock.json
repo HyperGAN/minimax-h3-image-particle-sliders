@@ -10,10 +10,10 @@
   },
   "shared_core": {
     "repository": "https://github.com/HyperGAN/particle-sliders",
-    "revision": "2ce2b835e326b48d1316dfcc4a9b628a7d84e82c",
+    "revision": "34a7273c172cf4d6c3863c7e17137f876519c755",
     "subdirectory": "packages/particle-sliders-core",
-    "version": "0.20.0",
-    "particlegan": "0.20.0"
+    "version": "0.20.1",
+    "particlegan": "0.20.1"
   },
   "inspected_runtime": {
     "repository": "https://github.com/Comfy-Org/ComfyUI",
